@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID SURVIVORS — Endless Survival</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="menu-screen" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-sub">ENDLESS SURVIVAL</div>
+        <div class="logo-title">VOID<span>SURVIVORS</span></div>
+        <div class="logo-line"></div>
+      </div>
+
+      <div class="stats-panel" id="menu-stats">
+        <div class="stat-item"><span class="stat-label">BEST TIME</span><span class="stat-val" id="stat-best-time">00:00</span></div>
+        <div class="stat-item"><span class="stat-label">HIGH SCORE</span><span class="stat-val" id="stat-high-score">0</span></div>
+        <div class="stat-item"><span class="stat-label">ENEMIES SLAIN</span><span class="stat-val" id="stat-enemies">0</span></div>
+        <div class="stat-item"><span class="stat-label">RUNS PLAYED</span><span class="stat-val" id="stat-runs">0</span></div>
+      </div>
+
+      <div class="controls-guide">
+        <span class="key-badge">W</span> <span class="key-badge">A</span> <span class="key-badge">S</span> <span class="key-badge">D</span> or <span class="key-badge">▲</span> <span class="key-badge">◀</span> <span class="key-badge">▼</span> <span class="key-badge">▶</span> Navigation Engine — Fire Targeting System Automated
+      </div>
+
+      <button class="btn" id="btn-start">INITIALIZE SIMULATION</button>
+
+      <div class="volume-container">
+        <label for="volume-slider">AUDIO INTERFACE VOLUME</label>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
+      </div>
+    </div>
+  </div>
+
+  <div id="hud-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    
+    <div id="hud-overlay">
+      <div id="hud-left">
+        <div class="hud-label">INTEGRITY</div>
+        <div class="bar-wrap"><div id="hp-bar"></div><span id="hp-text">100/100</span></div>
+        <div class="hud-label" style="margin-top:6px">XP</div>
+        <div class="bar-wrap"><div id="xp-bar"></div><span id="xp-text">LV 1</span></div>
+      </div>
+      <div id="hud-center">
+        <div id="hud-time">00:00</div>
+        <div id="hud-wave">WAVE 1</div>
+      </div>
+      <div id="hud-right">
+        <div class="hud-label">SCORE</div>
+        <div id="hud-score">0</div>
+        <div id="hud-kills"><span id="kill-count">0</span> KILLS</div>
+      </div>
+    </div>
+
+    <div id="active-upgrades"></div>
+  </div>
+
+  <div id="upgrade-screen" class="screen">
+    <div class="upgrade-container">
+      <div class="upgrade-title">LEVEL UP!</div>
+      <div class="upgrade-subtitle">CHOOSE AN UPGRADE</div>
+      <div class="upgrade-cards" id="upgrade-cards"></div>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="screen">
+    <div class="go-container">
+      <div class="go-title">YOU DIED</div>
+      <div class="go-wave" id="go-wave-text"></div>
+      
+      <div class="go-stats">
+        <div class="gs-card"><div class="gs-lbl">TIME SURVIVED</div><div class="gs-val" id="go-time">00:00</div></div>
+        <div class="gs-card"><div class="gs-lbl">FINAL SCORE</div><div class="gs-val" id="go-score">0</div></div>
+        <div class="gs-card"><div class="gs-lbl">ENEMIES SLAIN</div><div class="gs-val" id="go-kills">0</div></div>
+      </div>
+
+      <div style="display:flex; gap:16px; margin-top:10px;">
+        <button class="btn" id="btn-restart">REDEPLOY</button>
+        <button class="btn btn-secondary" id="btn-menu">MAIN TERMINAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
